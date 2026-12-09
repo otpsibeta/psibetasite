@@ -1,189 +1,1270 @@
+/* ==========================================
+   TEXAS THETA TAU
+   RECRUITMENT PAGE STYLESHEET
+   ========================================== */
 
-#googleform {
-    text-align: center;
-}
-.g-form {
-    margin: 10px auto;
-    display: block;
-    padding-bottom: 10px;
-    width: 600px;
-    height: 600px;
-}
+body.tt-page-rush {
+    padding-top: 0;
 
-.rush-title {
-    margin-top: 30px;
+    background-color: #FFFFFF;
+
+    color: var(--tt-text);
 }
 
-.rush-info {
-    margin: 10px auto;
-    width: 70%;
-    text-align: center;
-    font-size: 200%;
-    padding-bottom: 20px;
+/* ==========================================
+   RECRUITMENT HERO
+   ========================================== */
+
+.rush-hero {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 0%,
+            #982A24 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            #211B19,
+            #650D0D
+        );
+
+    padding-top: clamp(65px, 9vw, 115px);
+    padding-bottom: clamp(65px, 9vw, 115px);
 }
 
-.rush-chair-box {
-    box-sizing: content-box;
-    background-color: #86251a;
-    margin: 12px auto 40px auto;
-    width: 350px;
-    padding: 12px;
-    border-radius: 10px;
+/* Subtle racing-inspired bottom accent */
+
+.rush-hero::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 7px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #C9A227 0 24px,
+        #650D0D 24px 48px
+    );
 }
 
-.rush-chair-box img,
-.rush-chair-box ul {
+.rush-hero .tt-wrap {
+    position: relative;
+
+    z-index: 1;
+}
+
+.tt-site .rush-hero h1 {
+    color: #FFFFFF;
+
+    max-width: 900px;
+
+    margin-bottom: 20px;
+}
+
+.tt-site .rush-hero .tt-lead {
+    color: #F3E7E3;
+
+    max-width: 750px;
+
+    line-height: 1.75;
+}
+
+/* Recruitment semester label */
+
+.rush-season {
     display: inline-block;
-    vertical-align: middle;
+
+    margin-top: 10px;
+    margin-bottom: 12px;
+
+    padding: 8px 14px;
+
+    background-color: rgba(255, 255, 255, 0.05);
+
+    color: #EFD58A;
+
+    border: 1px solid rgba(239, 213, 138, 0.45);
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
 }
 
-.rush-chair-box ul {
-    padding: 10px;
+.rush-hero .tt-actions {
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 25px;
 }
 
-.rush-chair-box ul li {
-    list-style: none;
+.rush-hero .tt-button {
+    min-height: 48px;
+
+    padding: 12px 22px;
 }
 
-.box-1 {
-    float: right;
-    margin-right: 20px;
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
+
+.rush-centered-heading {
+    max-width: 760px;
+
+    margin: 0 auto 40px;
+
+    text-align: center;
 }
 
-.box-2 {
-    float: left;
-    margin-left: 20px;
+.tt-site .rush-centered-heading h2 {
+    color: #650D0D;
 }
 
-.rush-chair-box ul li:first-child {
+.rush-centered-heading .tt-muted {
+    font-size: 16px;
+
+    line-height: 1.75;
+}
+
+/* Gold heading separator */
+
+.rush-gold-line {
+    display: block;
+
+    width: 64px;
+    height: 3px;
+
+    margin: 22px 0 26px;
+
+    background-color: #C9A227;
+
+    border-radius: 2px;
+}
+
+.rush-centered-heading .rush-gold-line {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================
+   RECRUITMENT INTRODUCTION
+   ========================================== */
+
+.rush-introduction {
+    min-width: 0;
+}
+
+.tt-site .rush-introduction h2 {
+    color: #650D0D;
+
+    margin-bottom: 20px;
+}
+
+.tt-site .rush-introduction p:not(.tt-kicker) {
+    color: #57534E;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+}
+
+.rush-introduction a {
+    font-weight: 600;
+}
+
+/* ==========================================
+   INTEREST FORM CARD
+   ========================================== */
+
+.rush-interest-card {
+    padding: clamp(24px, 4vw, 40px);
+
+    border-top: 4px solid #C9A227;
+
+    background-color: #FFFFFF;
+
+    box-shadow: 0 10px 30px rgba(35, 20, 15, 0.08);
+}
+
+.tt-site .rush-interest-card h3 {
+    color: #650D0D;
+
+    font-family: var(--tt-serif);
+
+    font-size: clamp(26px, 3vw, 34px);
+
+    margin-bottom: 18px;
+}
+
+.tt-site .rush-interest-card p:not(.tt-kicker) {
+    color: #57534E;
+
+    line-height: 1.8;
+}
+
+.rush-interest-card .tt-actions {
+    gap: 12px;
+
+    margin-top: 24px;
+}
+
+.rush-interest-card .tt-button {
+    font-size: 14px;
+}
+
+/* Previous interest form note */
+
+.rush-form-note {
+    margin-top: 25px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #E5DFD8;
+}
+
+.tt-site .rush-form-note p {
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-bottom: 7px;
+}
+
+/* Google Form compatibility */
+
+#googleform iframe,
+.g-form {
+    display: block;
+
+    width: 100%;
+    max-width: 760px;
+
+    height: 700px;
+
+    margin: 20px auto;
+
+    border: 1px solid #E5DFD8;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   RECRUITMENT CALENDAR CONTAINER
+   ========================================== */
+
+.rush-calendar {
+    width: 100%;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5DFD8;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 35px rgba(35, 20, 15, 0.08);
+}
+
+/* ==========================================
+   CALENDAR TITLE HEADER
+   ========================================== */
+
+.rush-calendar-header {
+    position: relative;
+
+    background: linear-gradient(
+        120deg,
+        #650D0D,
+        #981311
+    );
+
+    padding: 36px 20px;
+
+    color: #FFFFFF;
+
+    text-align: center;
+
+    border-bottom: 4px solid #C9A227;
+}
+
+.tt-site .rush-calendar-kicker {
+    color: #EFD58A;
+
+    font-size: 12px;
     font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.tt-site .rush-calendar-header h3 {
+    color: #FFFFFF;
+
+    font-family: var(--tt-serif);
+
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    margin: 0 0 12px;
+}
+
+.tt-site .rush-calendar-range {
+    color: #EFD58A;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    margin: 0;
+}
+
+/* Historical schedule label */
+
+.rush-archive-label {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    margin-top: 16px;
+
+    color: #F5E7E3;
+
+    background-color: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   CALENDAR TABLE
+   ========================================== */
+
+.rush-calendar-scroll {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding: 18px;
+
+    scrollbar-color: #C9A227 #F8F5EF;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.rush-calendar-scroll:focus-visible {
+    outline-offset: -4px;
+}
+
+.rush-calendar-table {
+    width: 100%;
+
+    min-width: 780px;
+
+    border-collapse: separate;
+
+    border-spacing: 5px;
+
+    table-layout: fixed;
+}
+
+/* ==========================================
+   CALENDAR DAY HEADINGS
+   ========================================== */
+
+.rush-calendar-table th {
+    padding: 15px 8px;
+
+    color: #FFFFFF;
+
+    background-color: #981311;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-align: center;
+
+    border-radius: 5px;
+}
+
+/* ==========================================
+   INDIVIDUAL CALENDAR CELLS
+   ========================================== */
+
+.rush-calendar-table td {
+    position: relative;
+
+    height: 170px;
+
+    padding: 12px;
+
+    vertical-align: top;
+
+    background-color: #F8F5EF;
+
+    border: 1px solid #E5DFD8;
+
+    border-radius: 6px;
+}
+
+/* Date numbers */
+
+.rush-calendar-date {
+    display: block;
+
+    color: #981311;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-align: right;
+
+    margin-bottom: 12px;
+}
+
+/* Date outside the official rush period */
+
+.rush-calendar-table td.rush-outside-date {
+    background-color: #F0EFED;
+}
+
+.rush-outside-date .rush-calendar-date {
+    color: #888078;
+}
+
+/* ==========================================
+   OPEN RUSH EVENT CELLS
+   ========================================== */
+
+.rush-calendar-table td.rush-has-event {
+    background-color: #FBF1D9;
+
+    border: 1px solid #D9BB60;
+
+    border-top: 3px solid #C9A227;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rush-calendar-table td.rush-has-event:hover {
+    background-color: #F5E4B5;
+
+    box-shadow: 0 4px 14px rgba(201, 162, 39, 0.22);
+}
+
+/* Event information */
+
+.rush-calendar-event {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    gap: 9px;
+
+    text-align: center;
+}
+
+/* Event title */
+
+.rush-calendar-event strong {
+    display: block;
+
+    color: #650D0D;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Event time */
+
+.rush-calendar-time {
+    display: block;
+
+    color: #57534E;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+/* Virtual event badge */
+
+.rush-calendar-virtual {
+    display: inline-block;
+
+    padding: 4px 9px;
+
+    color: #FFFFFF;
+
+    background-color: #650D0D;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   CLOSED RUSH WEEK
+   ========================================== */
+
+.rush-calendar-table .rush-closed-dates td {
+    height: 48px;
+
+    padding: 10px 12px;
+
+    background-color: #F3E4E1;
+
+    border-color: #D8B5AE;
+}
+
+.rush-closed-dates .rush-calendar-date {
+    margin: 0;
+}
+
+/* Closed Rush banner */
+
+.rush-calendar-table td.rush-closed-banner {
+    position: relative;
+
+    height: auto;
+
+    padding: 32px 20px;
+
+    background: linear-gradient(
+        120deg,
+        #650D0D,
+        #981311
+    );
+
+    border: 1px solid #650D0D;
+    border-bottom: 4px solid #C9A227;
+
+    border-radius: 7px;
+
+    color: #FFFFFF;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+/* Decorative banner pattern */
+
+.rush-closed-banner::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 14px,
+        rgba(255, 255, 255, 0.025) 14px,
+        rgba(255, 255, 255, 0.025) 28px
+    );
+
+    pointer-events: none;
+}
+
+/* Closed Rush heading */
+
+.rush-closed-title {
+    position: relative;
+
+    display: block;
+
+    color: #EFD58A;
+
+    font-family: var(--tt-serif);
+
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+}
+
+/* Closed Rush dates */
+
+.rush-closed-subtitle {
+    position: relative;
+
+    display: block;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   CALENDAR LEGEND
+   ========================================== */
+
+.rush-calendar-legend {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    padding: 10px 20px 28px;
+}
+
+.rush-legend-item {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #57534E;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.rush-legend-color {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 3px;
+}
+
+/* Open event legend */
+
+.rush-legend-open {
+    background-color: #FBF1D9;
+
+    border: 1px solid #D9BB60;
+}
+
+/* Closed event legend */
+
+.rush-legend-closed {
+    background-color: #650D0D;
+
+    border: 1px solid #650D0D;
+}
+
+/* Empty date legend */
+
+.rush-legend-empty {
+    background-color: #F8F5EF;
+
+    border: 1px solid #E5DFD8;
+}
+
+/* ==========================================
+   CALENDAR FOOTER
+   ========================================== */
+
+.rush-calendar-footer {
+    max-width: 760px;
+
+    margin: 28px auto 0;
+
+    text-align: center;
+}
+
+.tt-site .rush-calendar-footer p {
+    color: #57534E;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+.rush-calendar-footer .tt-actions {
+    justify-content: center;
+
+    gap: 12px;
+}
+
+/* Hide mobile instructions on desktop */
+
+.tt-site .rush-calendar-mobile-note {
+    display: none;
+}
+
+/* ==========================================
+   RUSH VIDEO
+   ========================================== */
+
+.rush-video-section {
+    background-color: #FFFFFF;
+}
+
+.rush-video-wrap {
+    max-width: 1000px;
+}
+
+.rush-video-frame {
+    background-color: #191919;
+
+    border: 1px solid #E5DFD8;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 12px 30px rgba(35, 20, 15, 0.12);
 }
 
 .rush-video {
-    margin: 10px auto;
     display: block;
-    padding-bottom: 10px;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 0 auto;
+
+    background-color: #191919;
 }
 
-.fa-facebook-official {
-    color: #3B5998;
-}
+/* Video caption */
 
-.fa-twitter-square{
-    color: #1DA1F2
-}
+.tt-site .rush-video-caption {
+    color: #57534E;
 
-.fa-instagram {
-    color: #DD2A7B;
-}
+    font-size: 12px;
 
-.rush-title {
-    color: #FFFFFF;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
-}
+    font-weight: 500;
 
-.social-info {
-    color: #C9A227; /* Theta Tau gold */
-    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
-}
+    letter-spacing: 0.5px;
 
-.rush-chairs-title {
-    color: #FFFFFF;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
-}
-
-.social-links {
-    display: inline-block;
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 12px 20px;
-    border-radius: 10px;
-}
-
-.social-info {
     text-align: center;
-    font-size: 130%;
+
+    margin: 16px 0 0;
 }
 
-.social-links {
+/* ==========================================
+   RUSH CHAIR DIRECTORY
+   ========================================== */
+
+.rush-chair-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 30px;
+
+    width: 100%;
+
+    max-width: 820px;
+
+    margin: 0 auto;
+}
+
+/* Individual recruitment chair card */
+
+.rush-chair-box {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    min-width: 0;
+
+    width: 100%;
+
+    padding: 32px 25px;
+
+    margin: 0;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5DFD8;
+    border-top: 4px solid #981311;
+
+    border-radius: 12px;
+
     text-align: center;
-    font-size: 250%;
-    margin-bottom: 20px;;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 8px 24px rgba(35, 20, 15, 0.07);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-top-color 0.25s ease;
 }
 
-.social-links a {
-    margin: 0px 10px 20px 10px;
+/* Chair card hover effect */
+
+.rush-chair-box:hover {
+    transform: translateY(-5px);
+
+    border-top-color: #C9A227;
+
+    box-shadow: 0 14px 30px rgba(35, 20, 15, 0.12);
 }
 
-.album {
-    width: 40%;
-    padding-bottom: 30px;
-    margin: 10px auto 0px auto;
+/* ==========================================
+   RUSH CHAIR PORTRAITS
+   ========================================== */
+
+.rush-chair-box img {
     display: block;
+
+    width: 220px;
+
+    max-width: 100%;
+
+    height: 260px;
+
+    object-fit: cover;
+
+    object-position: center 35%;
+
+    border: 1px solid #E5DFD8;
+    border-radius: 9px;
+
+    margin: 0 auto 24px;
+
+    background-color: #F8F5EF;
 }
 
-.rush-checkered-bg {
-    background-image:
-        linear-gradient(45deg, #000 25%, transparent 25%),
-        linear-gradient(-45deg, #000 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #000 75%),
-        linear-gradient(-45deg, transparent 75%, #000 75%);
-    background-size: 40px 40px;
-    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
-    background-color: #fff;
+/* Recruitment chair position */
+
+.tt-site .rush-chair-box .tt-kicker {
+    color: #981311;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    margin-bottom: 10px;
 }
 
-@media only screen and (max-width: 700px) {
-    iframe {
-        width: 320px;
-        height: 238px;
+/* Recruitment chair name */
+
+.tt-site .rush-chair-box h3 {
+    color: #191919;
+
+    font-family: var(--tt-sans);
+
+    font-size: 23px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    margin: 0;
+}
+
+/* ==========================================
+   RECRUITMENT CONTACT INFORMATION
+   ========================================== */
+
+.rush-chair-contact {
+    max-width: 650px;
+
+    margin: 40px auto 0;
+
+    text-align: center;
+}
+
+.tt-site .rush-chair-contact h3 {
+    color: #650D0D;
+
+    font-size: 26px;
+
+    margin-bottom: 14px;
+}
+
+.tt-site .rush-chair-contact p {
+    color: #57534E;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+.rush-chair-contact .tt-actions {
+    justify-content: center;
+}
+
+/* ==========================================
+   FINAL CALL TO ACTION
+   ========================================== */
+
+.rush-final-cta {
+    background: linear-gradient(
+        120deg,
+        #650D0D,
+        #981311
+    );
+
+    border-top: 3px solid #C9A227;
+
+    color: #FFFFFF;
+
+    padding: clamp(55px, 8vw, 90px) 0;
+
+    text-align: center;
+}
+
+.tt-site .rush-final-cta .tt-kicker {
+    color: #EFD58A;
+}
+
+.tt-site .rush-final-cta h2 {
+    color: #FFFFFF;
+
+    font-size: clamp(30px, 4.5vw, 52px);
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.tt-site .rush-final-cta p:not(.tt-kicker) {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    color: #F3E7E3;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+.rush-final-cta .tt-actions {
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-top: 28px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .rush-hero {
+        padding-top: 65px;
+        padding-bottom: 65px;
     }
 
-    .g-form {
-        margin: 10px auto;
+    .rush-calendar-scroll {
+        padding: 10px;
+    }
+
+    .rush-calendar-table {
+        min-width: 780px;
+    }
+
+    .rush-calendar-table td {
+        height: 155px;
+
+        padding: 10px;
+    }
+
+    .rush-calendar-event {
+        min-height: 90px;
+    }
+
+    .rush-calendar-event strong {
+        font-size: 13px;
+    }
+
+    .rush-calendar-time {
+        font-size: 12px;
+    }
+
+    .tt-site .rush-calendar-mobile-note {
         display: block;
-        padding-bottom: 10px;
-        width: 100%;
-        height: 320px;
+
+        color: #57534E;
+
+        font-size: 12px;
+
+        text-align: center;
+
+        padding: 0 15px 18px;
+
+        margin: 0;
     }
 
-    .rush-cover {
-        margin: 40px auto 20px auto;
-        width: 300px;
+    .rush-chair-grid {
+        gap: 20px;
     }
 
-    .rush-info {
-        width: 80%;
-        font-size: 110%;
+    .rush-chair-box img {
+        width: 190px;
+
+        height: 225px;
     }
 
-    .rush-video {
-        width: 300px;
-        height: 168px;
-        margin-top: 0px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    /* Hero */
+
+    .rush-hero {
+        padding-top: 52px;
+        padding-bottom: 52px;
     }
 
-    .social-info {
-        font-size: 110%;
+    .tt-site .rush-hero h1 {
+        font-size: clamp(36px, 9vw, 48px);
     }
 
-    .box-1 {
-        margin: 0px auto 15px auto;
-        float:none;
-        align: center;
-    }
-    .box-2 {
-        margin: 15px auto 30px auto;
-        float: none;
-        align: center;
-    }
-    .album {
-        width: 80%;
-        margin-top: 10px;
-        margin-bottom: 0px;
+    .rush-hero .tt-lead {
+        font-size: 16px;
     }
 
-    .lead {
-        margin-bottom: 0px;
-        margin-top: 10px;
+    .rush-season {
+        font-size: 11px;
+
+        padding: 7px 10px;
     }
+
+    .rush-hero .tt-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 10px;
+    }
+
+    /* Section headings */
+
+    .rush-centered-heading {
+        margin-bottom: 28px;
+    }
+
+    .rush-centered-heading .tt-muted {
+        font-size: 14px;
+    }
+
+    /* Interest form */
+
+    .rush-interest-card {
+        padding: 25px 20px;
+    }
+
+    .rush-interest-card .tt-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    /* Calendar */
+
+    .rush-calendar {
+        border-radius: 9px;
+    }
+
+    .rush-calendar-header {
+        padding: 28px 16px;
+    }
+
+    .tt-site .rush-calendar-header h3 {
+        font-size: 34px;
+    }
+
+    .tt-site .rush-calendar-range {
+        font-size: 13px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .tt-site .rush-calendar-kicker {
+        font-size: 10px;
+
+        letter-spacing: 1.4px;
+    }
+
+    .rush-calendar-scroll {
+        padding: 7px;
+    }
+
+    .rush-calendar-table {
+        border-spacing: 4px;
+    }
+
+    .rush-calendar-legend {
+        justify-content: center;
+
+        gap: 12px;
+
+        padding: 15px 12px;
+    }
+
+    .rush-legend-item {
+        font-size: 11px;
+    }
+
+    .rush-calendar-footer .tt-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    /* Video */
+
+    .rush-video-frame {
+        border-radius: 8px;
+    }
+
+    .tt-site .rush-video-caption {
+        font-size: 11px;
+    }
+
+    /* Rush chairs */
+
+    .rush-chair-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 390px;
+
+        gap: 20px;
+    }
+
+    .rush-chair-box {
+        padding: 26px 20px;
+    }
+
+    .rush-chair-box img {
+        width: 190px;
+
+        height: 225px;
+    }
+
+    .tt-site .rush-chair-box h3 {
+        font-size: 21px;
+    }
+
+    .rush-chair-contact {
+        margin-top: 30px;
+    }
+
+    /* Final call to action */
+
+    .rush-final-cta .tt-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+}
+
+/* ==========================================
+   SMALL PHONE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 380px) {
+
+    .tt-site .rush-calendar-header h3 {
+        font-size: 30px;
+    }
+
+    .tt-site .rush-calendar-range {
+        font-size: 12px;
+    }
+
+    .rush-calendar-legend {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding-left: 22px;
+    }
+
+    .rush-chair-box img {
+        width: 170px;
+
+        height: 200px;
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rush-chair-box,
+    .rush-calendar-table td,
+    .rush-calendar-table td.rush-has-event {
+        transition: none !important;
+    }
+
+    .rush-chair-box:hover {
+        transform: none;
+    }
+
 }
