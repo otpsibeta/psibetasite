@@ -1,79 +1,519 @@
-h1 {
-    
+/* ==========================================
+   TEXAS THETA TAU
+   OFFICERS AND COMMITTEE HEADS
+   ========================================== */
+
+/* ==========================================
+   DIRECTORY GRID LAYOUT
+   ========================================== */
+
+.tt-officer-grid {
+    display: grid;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    gap: 24px;
 }
+
+/* EXECUTIVE OFFICERS
+   Exactly 3 officers per row */
+
+#officers-list {
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 28px;
+}
+
+/* COMMITTEE HEADS
+   Exactly 4 committee heads per row */
+
+#committee-heads-list {
+    grid-template-columns: repeat(
+        4,
+        minmax(0, 1fr)
+    );
+
+    gap: 24px;
+}
+
+/* Divider between officers and committees */
 
 .officers-line {
-    border-bottom: 1px solid #e8e8e8;
-    padding-bottom: 20px;
+    padding-bottom: 55px;
+
+    border-bottom: 1px solid var(--tt-border);
 }
 
+/* ==========================================
+   SHARED OFFICER CARD STYLING
+   ========================================== */
+
 .officer-frame {
-    width: 380px; /*modify this to make officer data fit*/
-    padding: 10px 10px 10px 10px;
-    margin: 10px 10px 20px 10px;
-    background-color: #8B0000;
-    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 26px 20px;
+
+    margin: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--tt-border);
+    border-top: 4px solid var(--tt-red);
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 24px rgba(35, 20, 15, 0.07);
+
+    overflow-wrap: anywhere;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-top-color 0.25s ease;
 }
+
+/* Card hover effect */
+
+.officer-frame:hover {
+    transform: translateY(-5px);
+
+    border-top-color: #C9A227;
+
+    box-shadow: 0 14px 30px rgba(35, 20, 15, 0.12);
+}
+
+/* ==========================================
+   EXECUTIVE OFFICER CARDS
+   ========================================== */
+
+#officers-list .officer-frame {
+    padding: 32px 22px;
+
+    min-height: 440px;
+}
+
+/* Larger executive officer portraits */
+
+#officers-list .officer-img {
+    width: 200px;
+    height: 235px;
+
+    margin-bottom: 24px;
+}
+
+/* Larger officer position heading */
+
+#officers-list .officer-pos {
+    font-size: 12px;
+
+    letter-spacing: 1.2px;
+
+    margin-bottom: 10px;
+}
+
+/* Larger executive officer names */
+
+.tt-site #officers-list .officer-frame h3 {
+    font-family: var(--tt-sans);
+
+    font-size: 20px;
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    margin-bottom: 14px;
+}
+
+/* Executive officer information */
+
+#officers-list .officer-ul {
+    font-size: 14px;
+}
+
+#officers-list .officer-frame a {
+    font-size: 13px;
+}
+
+/* ==========================================
+   COMMITTEE HEAD CARDS
+   ========================================== */
+
+#committee-heads-list .officer-frame {
+    padding: 24px 16px;
+
+    min-height: 340px;
+}
+
+/* Keep committee portraits smaller */
+
+#committee-heads-list .officer-img {
+    width: 150px;
+    height: 175px;
+
+    margin-bottom: 18px;
+}
+
+/* Committee titles */
+
+#committee-heads-list .officer-pos {
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+/* Committee head names */
+
+.tt-site #committee-heads-list .officer-frame h3 {
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+/* Committee head information */
+
+#committee-heads-list .officer-ul {
+    font-size: 13px;
+}
+
+#committee-heads-list .officer-frame a {
+    font-size: 12px;
+}
+
+/* ==========================================
+   PORTRAIT STYLING
+   ========================================== */
+
+.officer-img,
+.officer-img.img-thumbnail {
+    display: block;
+
+    width: 150px;
+    height: 175px;
+
+    max-width: 100%;
+
+    margin: 0 auto 19px;
+
+    padding: 0;
+
+    border-radius: 9px;
+
+    border: 1px solid var(--tt-border);
+
+    object-fit: cover;
+    object-position: center 35%;
+
+    background: var(--tt-cream);
+}
+
+/* ==========================================
+   OFFICER POSITIONS
+   ========================================== */
 
 .officer-pos {
     display: block;
-    font-weight: bold;
-    color: #FFD700;
-    text-align: center;
-    margin-top: -10px;
-    margin-bottom: 5px;
-    font-size: 20px;
+
+    color: var(--tt-red);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    line-height: 1.5;
+
+    margin: 0 0 8px;
 }
 
-.officer-img {
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 15px;
-    margin-bottom: 15px;
-    border: 3px solid #FFD700;
+/* ==========================================
+   OFFICER NAMES
+   ========================================== */
+
+.tt-site .officer-frame h3 {
+    color: #191919;
+
+    font-family: var(--tt-sans);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    margin: 0 0 10px;
 }
 
-.officer-img.img-thumbnail {
-    border: 3px solid #FFD700;
+/* ==========================================
+   OFFICER INFORMATION
+   ========================================== */
+
+.officer-ul,
+.officer-name,
+.officer-data,
+.officer-letters {
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+    max-width: 100%;
 }
 
 .officer-ul {
-    display: inline-block;
-    color: #FFD700;
-    vertical-align: middle;
-    list-style: none;
-    padding-left: 0px;
-    margin: 0px auto 10px auto;
+    width: 100%;
+
+    color: var(--tt-muted);
+
+    font-size: 14px;
+
+    line-height: 1.65;
 }
 
 .officer-ul li {
-    margin: 5px 0px;
-    text-align: center;
+    margin: 6px 0;
 }
 
-ul.officer-name {
-    font-size: 14px;
-    border-bottom: 1px solid #ffffff;
-    list-style: none;
-    padding: 0px;
+.officer-data {
+    margin-bottom: 10px;
 }
 
-ul.officer-name li:first-child {
-    margin: 0px;
+/* ==========================================
+   EMAIL LINKS
+   ========================================== */
+
+.officer-frame a {
+    display: inline-block;
+
+    max-width: 100%;
+
+    color: #981311;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        color 0.2s ease;
 }
 
-ul.officer-data {
-    border-bottom: 1px solid #ffffff;
-    list-style: none;
-    padding: 0px;
-    margin-bottom: 8px;
+.officer-frame a:hover {
+    color: #650D0D;
+
+    text-decoration: underline;
 }
 
-ul.officer-letters {
-    list-style: none;
-    padding: 0px;
+/* ==========================================
+   MEMBER PIN AND OFFICER LETTERS
+   ========================================== */
+
+.officer-frame .tt-badges {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: auto;
+
+    padding-top: 16px;
 }
 
-.label {
-    font-size: 85%;
+/* Larger badge labels for executive officers */
+
+#officers-list .tt-tag {
+    font-size: 11px;
+
+    padding: 5px 9px;
+}
+
+/* Smaller badges for committee heads */
+
+#committee-heads-list .tt-tag {
+    font-size: 10px;
+
+    padding: 4px 7px;
+}
+
+/* ==========================================
+   COMMITTEE HEADINGS
+   ========================================== */
+
+.committee-heading {
+    margin-top: 55px;
+}
+
+/* ==========================================
+   SMALLER DESKTOP SCREENS
+   ========================================== */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+
+    #officers-list {
+        gap: 20px;
+    }
+
+    #committee-heads-list {
+        gap: 16px;
+    }
+
+    #officers-list .officer-frame {
+        padding: 25px 16px;
+    }
+
+    #officers-list .officer-img {
+        width: 180px;
+        height: 215px;
+    }
+
+    #committee-heads-list .officer-img {
+        width: 130px;
+        height: 155px;
+    }
+
+    #committee-heads-list .officer-frame {
+        padding: 20px 12px;
+    }
+
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    #officers-list,
+    #committee-heads-list {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 18px;
+    }
+
+    #officers-list .officer-img {
+        width: 180px;
+        height: 210px;
+    }
+
+    #officers-list .officer-frame {
+        min-height: 0;
+
+        padding: 24px 18px;
+    }
+
+    #committee-heads-list .officer-frame {
+        min-height: 0;
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    #officers-list {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    #committee-heads-list {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 12px;
+    }
+
+    #officers-list .officer-frame {
+        padding: 28px 20px;
+    }
+
+    #officers-list .officer-img {
+        width: 190px;
+        height: 225px;
+    }
+
+    #committee-heads-list .officer-frame {
+        padding: 18px 10px;
+    }
+
+    #committee-heads-list .officer-img {
+        width: 120px;
+        height: 145px;
+    }
+
+    .tt-site #committee-heads-list .officer-frame h3 {
+        font-size: 15px;
+    }
+
+    #committee-heads-list .officer-pos {
+        font-size: 10px;
+    }
+
+    #committee-heads-list .officer-ul {
+        font-size: 12px;
+    }
+
+    #committee-heads-list .officer-frame a {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    #committee-heads-list {
+        grid-template-columns: 1fr;
+    }
+
+    #committee-heads-list .officer-img {
+        width: 150px;
+        height: 175px;
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .officer-frame,
+    .officer-frame a {
+        transition: none !important;
+    }
+
+    .officer-frame:hover {
+        transform: none;
+    }
+
 }

@@ -1,0 +1,889 @@
+/* ==========================================
+   TEXAS THETA TAU
+   HOMEPAGE STYLESHEET
+   ========================================== */
+
+body.tt-page-home {
+    padding-top: 0;
+    background: #FFFFFF;
+}
+
+/* ==========================================
+   HOMEPAGE CAROUSEL
+   ========================================== */
+
+.home-carousel {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 540px;
+    height: 74vh;
+    max-height: 800px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background-color: #650D0D;
+}
+
+/* Carousel images */
+
+.home-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    transition: opacity 1.2s ease-in-out;
+
+    z-index: 0;
+}
+
+.home-slide.active {
+    opacity: 1;
+}
+
+.home-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dark gradient instead of a black text box */
+
+.home-carousel-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.58) 35%,
+        rgba(0, 0, 0, 0.20) 70%,
+        rgba(0, 0, 0, 0.10) 100%
+    );
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* Carousel text container */
+
+.home-carousel-content {
+    position: relative;
+
+    z-index: 2;
+
+    padding-top: 50px;
+    padding-bottom: 80px;
+}
+
+.home-hero-caption {
+    max-width: 720px;
+
+    color: #FFFFFF;
+}
+
+/* Small golden heading */
+
+.tt-site .home-hero-kicker {
+    color: #EFD58A;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 22px;
+}
+
+/* Main carousel heading */
+
+.tt-site .home-hero-caption h1 {
+    color: #FFFFFF;
+
+    font-family: var(--tt-serif);
+
+    font-size: clamp(48px, 5.5vw, 90px);
+    font-weight: 700;
+
+    line-height: 1.12;
+    letter-spacing: -2px;
+
+    margin: 0 0 24px;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Carousel description */
+
+.tt-site .home-hero-caption #hero-description {
+    color: #F5F5F5;
+
+    max-width: 650px;
+
+    font-size: clamp(20px, 2vw, 30px);
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    margin-bottom: 30px;
+}
+
+/* Hero buttons */
+
+.home-hero-caption .tt-actions {
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.home-hero-caption .tt-button {
+    min-height: 52px;
+
+    padding: 14px 26px;
+
+    font-size: 15px;
+}
+
+/* ==========================================
+   CAROUSEL ARROWS
+   ========================================== */
+
+.home-carousel-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 52px;
+
+    color: #FFFFFF;
+
+    background: rgba(0, 0, 0, 0.20);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    z-index: 4;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.home-carousel-arrow:hover {
+    color: #EFD58A;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.home-carousel-prev {
+    left: 20px;
+}
+
+.home-carousel-next {
+    right: 20px;
+}
+
+/* ==========================================
+   CAROUSEL INDICATORS
+   ========================================== */
+
+.home-carousel-controls {
+    position: absolute;
+
+    left: 50%;
+    bottom: 28px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    z-index: 4;
+}
+
+.home-carousel-dot {
+    display: block;
+
+    width: 11px;
+    height: 11px;
+
+    padding: 0;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.home-carousel-dot.active {
+    background-color: #C9A227;
+    border-color: #C9A227;
+}
+
+.home-carousel-dot:hover {
+    background-color: #EFD58A;
+    border-color: #EFD58A;
+}
+
+.tt-site .home-carousel-pause {
+    color: #FFFFFF;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 4px;
+
+    font-size: 11px;
+
+    padding: 5px 10px;
+    margin-left: 10px;
+
+    cursor: pointer;
+}
+
+.home-carousel-pause:hover {
+    color: #EFD58A;
+}
+
+/* ==========================================
+   CHAPTER STATISTICS
+   ========================================== */
+
+.home-stats-section {
+    background-color: #F8F5EF;
+
+    border-bottom: 1px solid #E5DFD8;
+}
+
+.home-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.home-stat {
+    text-align: center;
+
+    padding: 14px 20px;
+}
+
+.home-stat + .home-stat {
+    border-left: 1px solid #D9D1C5;
+}
+
+.home-stat-number {
+    display: block;
+
+    color: #981311;
+
+    font-family: var(--tt-serif);
+
+    font-size: clamp(34px, 4vw, 58px);
+
+    font-weight: 700;
+    line-height: 1.15;
+
+    margin-bottom: 12px;
+}
+
+.home-stat-label {
+    display: block;
+
+    color: #57534E;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   HOMEPAGE SECTION LAYOUT
+   ========================================== */
+
+.home-split {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: clamp(35px, 5vw, 85px);
+}
+
+.home-chapter-life .home-split {
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+}
+
+/* ==========================================
+   CHAPTER PHOTOGRAPHS
+   ========================================== */
+
+.home-photo-frame {
+    position: relative;
+
+    width: 100%;
+}
+
+/* Decorative gold photo frame */
+
+.home-photo-frame::before {
+    content: "";
+
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+    right: -15px;
+    bottom: -15px;
+
+    border: 2px solid #C9A227;
+    border-radius: 10px;
+
+    pointer-events: none;
+}
+
+.home-chapter-photo {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+
+    z-index: 1;
+}
+
+/* ==========================================
+   CHAPTER INFORMATION
+   ========================================== */
+
+.home-section-copy {
+    min-width: 0;
+}
+
+.tt-site .home-section-copy h2 {
+    color: #650D0D;
+
+    font-size: clamp(32px, 3.4vw, 48px);
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.tt-site .home-section-copy p:not(.tt-kicker) {
+    color: #57534E;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    margin-bottom: 18px;
+}
+
+/* Small gold separator */
+
+.home-gold-line {
+    width: 64px;
+    height: 3px;
+
+    background-color: #C9A227;
+
+    margin: 22px 0 26px;
+
+    border-radius: 2px;
+}
+
+/* ==========================================
+   CENTERED SECTION HEADINGS
+   ========================================== */
+
+.home-centered-heading {
+    text-align: center;
+
+    max-width: 750px;
+
+    margin: 0 auto 45px;
+}
+
+.home-centered-heading h2 {
+    color: #650D0D;
+}
+
+.home-centered-heading .home-gold-line {
+    margin: 22px auto 26px;
+}
+
+.home-centered-heading p:not(.tt-kicker) {
+    font-size: 17px;
+}
+
+/* ==========================================
+   THREE PILLARS
+   ========================================== */
+
+.home-pillar-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.home-pillar-card {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    min-width: 0;
+
+    text-align: center;
+
+    padding: 38px 28px;
+
+    border: 1px solid #E5DFD8;
+    border-top: 4px solid #981311;
+
+    border-radius: 10px;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.home-pillar-card:hover {
+    transform: translateY(-5px);
+
+    border-top-color: #C9A227;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+/* Pillar icons */
+
+.home-pillar-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 25px;
+
+    background-color: #F8F5EF;
+
+    border-radius: 50%;
+
+    color: #981311;
+}
+
+.home-pillar-icon svg {
+    width: 33px;
+    height: 33px;
+}
+
+.tt-site .home-pillar-number {
+    color: #981311;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+
+    margin-bottom: 12px;
+}
+
+.tt-site .home-pillar-card h3 {
+    color: #650D0D;
+
+    font-family: var(--tt-serif);
+
+    font-size: 28px;
+
+    margin-bottom: 17px;
+}
+
+.tt-site .home-pillar-card p:last-child {
+    color: #57534E;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+/* ==========================================
+   CENTERED BUTTONS
+   ========================================== */
+
+.home-centered-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 35px;
+}
+
+/* ==========================================
+   GET INVOLVED SECTION
+   ========================================== */
+
+.home-connect-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 30px;
+
+    border-top: 3px solid #C9A227;
+}
+
+.home-connect-card h3 {
+    color: #650D0D;
+    font-size: 25px;
+}
+
+.home-connect-card p:not(.tt-kicker) {
+    color: #57534E;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+.tt-site .home-text-link {
+    display: inline-block;
+
+    color: #981311;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.tt-site .home-text-link:hover {
+    color: #650D0D;
+    text-decoration: underline;
+}
+
+/* ==========================================
+   FINAL RECRUITMENT SECTION
+   ========================================== */
+
+.home-final-cta {
+    position: relative;
+
+    background: linear-gradient(
+        120deg,
+        #650D0D,
+        #981311
+    );
+
+    color: #FFFFFF;
+
+    text-align: center;
+
+    padding: clamp(60px, 8vw, 110px) 0;
+
+    border-top: 3px solid #C9A227;
+}
+
+.home-final-cta .tt-kicker {
+    color: #EFD58A;
+}
+
+.tt-site .home-final-cta h2 {
+    color: #FFFFFF;
+
+    font-size: clamp(38px, 5vw, 64px);
+
+    margin-bottom: 20px;
+}
+
+.tt-site .home-final-cta p:not(.tt-kicker) {
+    color: #F3E7E3;
+
+    font-size: 18px;
+
+    max-width: 650px;
+
+    margin: 0 auto;
+}
+
+.home-final-cta .tt-button {
+    min-height: 50px;
+}
+
+/* ==========================================
+   SMALLER DESKTOPS
+   ========================================== */
+
+@media (max-width: 1350px) {
+
+    .home-carousel-content {
+        width: calc(100% - 150px);
+    }
+
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .home-carousel {
+        height: 64vh;
+        min-height: 480px;
+        max-height: 650px;
+    }
+
+    .home-hero-caption {
+        max-width: 600px;
+    }
+
+    .home-carousel-content {
+        width: calc(100% - 110px);
+    }
+
+    .home-carousel-prev {
+        left: 12px;
+    }
+
+    .home-carousel-next {
+        right: 12px;
+    }
+
+    .home-split,
+    .home-chapter-life .home-split {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .home-photo-frame {
+        max-width: 740px;
+
+        margin: 0 auto;
+    }
+
+    .home-pillar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-pillar-card {
+        padding: 30px;
+    }
+
+    .home-section-copy {
+        padding-top: 10px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .home-carousel {
+        height: auto;
+
+        min-height: 540px;
+        max-height: none;
+    }
+
+    .home-carousel-content {
+        width: calc(100% - 64px);
+
+        padding-top: 50px;
+        padding-bottom: 75px;
+    }
+
+    .home-carousel-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.77),
+            rgba(0, 0, 0, 0.50)
+        );
+    }
+
+    .tt-site .home-hero-kicker {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .tt-site .home-hero-caption h1 {
+        font-size: clamp(34px, 9vw, 50px);
+
+        letter-spacing: -1px;
+    }
+
+    .tt-site .home-hero-caption #hero-description {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .home-hero-caption .tt-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+    }
+
+    .home-hero-caption .tt-button {
+        font-size: 14px;
+
+        padding: 12px 16px;
+    }
+
+    .home-carousel-arrow {
+        width: 26px;
+        height: 40px;
+
+        font-size: 17px;
+    }
+
+    .home-carousel-prev {
+        left: 3px;
+    }
+
+    .home-carousel-next {
+        right: 3px;
+    }
+
+    .home-stats {
+        padding: 20px 0;
+    }
+
+    .home-stat {
+        padding: 10px 5px;
+    }
+
+    .home-stat-number {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .home-stat-label {
+        font-size: 9px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .home-photo-frame {
+        width: calc(100% - 10px);
+
+        margin-left: 0;
+    }
+
+    .home-photo-frame::before {
+        top: 8px;
+        left: 8px;
+        right: -8px;
+        bottom: -8px;
+    }
+
+    .home-centered-heading {
+        margin-bottom: 28px;
+    }
+
+    .home-pillar-card {
+        padding: 26px 20px;
+    }
+
+    .home-centered-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .home-final-cta {
+        padding: 60px 0;
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-slide,
+    .home-pillar-card,
+    .home-carousel-dot,
+    .home-carousel-arrow {
+        transition: none !important;
+    }
+
+    .home-pillar-card:hover {
+        transform: none;
+    }
+
+}
